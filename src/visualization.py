@@ -26,36 +26,36 @@ plt.show()
 
 ##2.Category-wise revenue chart
 
-# revenue_collected = df.groupby("Category",as_index=False)["Total_cost"].sum()
-# revenue_collected['Total_cost']
-# plt.pie(revenue_collected['Total_cost'],labels=revenue_collected['Category'],
-#                                         autopct="%.f")
+revenue_collected = df.groupby("Category",as_index=False)["Total_cost"].sum()
+revenue_collected['Total_cost']
+plt.pie(revenue_collected['Total_cost'],labels=revenue_collected['Category'],
+                                        autopct="%.f")
 
-# plt.title("Category wise revenue",c='green' ,fontsize=16, fontweight='bold')
-# plt.show()
+plt.title("Category wise revenue",c='green' ,fontsize=16, fontweight='bold')
+plt.show()
 
-# ##3.top 10 products
-# nof_units_products = (df.groupby("Product",as_index=False)["Quantity"].sum().sort_values(by='Quantity',ascending=False)).iloc[0:10]
-# plt.bar(nof_units_products['Product'],nof_units_products['Quantity'])
-# plt.title("Top 10 Products:",c='green' ,fontsize=16, fontweight='bold')
-# plt.xlabel("Products")
-# plt.ylabel("Quantity")
-# plt.xticks(rotation=45)
-# plt.tight_layout()
-# plt.show()
+##3.top 10 products
+nof_units_products = (df.groupby("Product",as_index=False)["Quantity"].sum().sort_values(by='Quantity',ascending=False)).iloc[0:10]
+plt.bar(nof_units_products['Product'],nof_units_products['Quantity'])
+plt.title("Top 10 Products:",c='green' ,fontsize=16, fontweight='bold')
+plt.xlabel("Products")
+plt.ylabel("Quantity")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
 
-# ##4.Payment methods distribution
-# pm = df.groupby('Payment_Method',as_index=False)['Total_cost'].sum().sort_values(by='Total_cost',ascending=False)
-# plt.pie(pm['Total_cost'],labels=pm['Payment_Method'],
-#         autopct="%1.2f")
-# plt.title("Payment methods distribution",c='green' ,fontsize=16, fontweight='bold')
+##4.Payment methods distribution
+pm = df.groupby('Payment_Method',as_index=False)['Total_cost'].sum().sort_values(by='Total_cost',ascending=False)
+plt.pie(pm['Total_cost'],labels=pm['Payment_Method'],
+        autopct="%1.2f")
+plt.title("Payment methods distribution",c='green' ,fontsize=16, fontweight='bold')
 
-# ##5.City-wise Sales
-# city_sales = df.groupby(df['City'],as_index=False)['Total_cost'].sum().sort_values(by="Total_cost",ascending=False)
-# plt.bar(city_sales['City'], city_sales['Total_cost'])
-# plt.title("City-wise Sales",c='green',fontsize=16, fontweight='bold')
-# plt.xlabel("City")
-# plt.ylabel("Total Revenue")
-# plt.xticks(rotation=45)
-# plt.tight_layout()
-# plt.show()
+##5.City-wise Sales
+city_sales = df.groupby(df['City'],as_index=False)['Total_cost'].sum().sort_values(by="Total_cost",ascending=False)
+plt.bar(city_sales['City'], city_sales['Total_cost'])
+plt.title("City-wise Sales",c='green',fontsize=16, fontweight='bold')
+plt.xlabel("City")
+plt.ylabel("Total Revenue")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
